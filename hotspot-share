@@ -1,0 +1,24 @@
+#!/usr/bin/python3
+"""Development and installed launcher for Wi-Fi Hotspot Share."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CANDIDATES = (
+    HERE,
+    HERE.parent / "lib" / "hotspot-share",
+    Path("/usr/local/lib/hotspot-share"),
+    Path("/usr/lib/hotspot-share"),
+)
+
+for candidate in CANDIDATES:
+    if (candidate / "hotspot_share").is_dir():
+        sys.path.insert(0, str(candidate))
+        break
+
+from hotspot_share.app import main  # noqa: E402
+
+raise SystemExit(main(sys.argv))
