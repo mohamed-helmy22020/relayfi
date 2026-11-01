@@ -4,9 +4,9 @@
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <vendor>RelayFi</vendor>
-  <vendor_url>https://github.com/</vendor_url>
+  <vendor_url>https://github.com/mohamed-helmy22020/relayfi</vendor_url>
 
-  <action id="io.github.relayfi.RelayFi.run">
+  <action id="io.github.mohamed-helmy22020.RelayFi.run">
     <description>Start or stop the Wi-Fi hotspot</description>
     <message>Authentication is required to share your internet connection over Wi-Fi.</message>
     <defaults>

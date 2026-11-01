@@ -15,9 +15,9 @@ fi
 
 rm -f "${BINDIR}/relayfi"
 rm -rf "${LIBDIR}"
-rm -f /usr/share/applications/io.github.relayfi.RelayFi.desktop
-rm -f /usr/share/icons/hicolor/scalable/apps/io.github.relayfi.RelayFi.svg
-rm -f /usr/share/polkit-1/actions/io.github.relayfi.RelayFi.policy
+rm -f /usr/share/applications/io.github.mohamed-helmy22020.RelayFi.desktop
+rm -f /usr/share/icons/hicolor/scalable/apps/io.github.mohamed-helmy22020.RelayFi.svg
+rm -f /usr/share/polkit-1/actions/io.github.mohamed-helmy22020.RelayFi.policy
 rm -rf /run/relayfi
 
 if command -v update-desktop-database >/dev/null 2>&1; then

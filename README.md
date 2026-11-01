@@ -43,6 +43,8 @@ Look for a line containing both `managed` and `AP`. If it says `#channels <= 1`,
 ## Install
 
 ```bash
+git clone https://github.com/mohamed-helmy22020/relayfi.git
+cd relayfi
 sudo ./install.sh
 ```
 

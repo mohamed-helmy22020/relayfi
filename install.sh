@@ -22,12 +22,12 @@ find "${LIBDIR}/relayfi" -type d -name __pycache__ -prune -exec rm -rf {} +
 
 install -m 755 "${ROOT}/bin/relayfi-helper" "${LIBDIR}/relayfi-helper"
 install -m 755 "${ROOT}/bin/relayfi" "${BINDIR}/relayfi"
-install -m 644 "${ROOT}/data/io.github.relayfi.RelayFi.desktop" \
-  "${APPDIR}/io.github.relayfi.RelayFi.desktop"
-install -m 644 "${ROOT}/data/io.github.relayfi.RelayFi.svg" \
-  "${ICONDIR}/io.github.relayfi.RelayFi.svg"
-install -m 644 "${ROOT}/data/io.github.relayfi.RelayFi.policy" \
-  "${POLICYDIR}/io.github.relayfi.RelayFi.policy"
+install -m 644 "${ROOT}/data/io.github.mohamed-helmy22020.RelayFi.desktop" \
+  "${APPDIR}/io.github.mohamed-helmy22020.RelayFi.desktop"
+install -m 644 "${ROOT}/data/io.github.mohamed-helmy22020.RelayFi.svg" \
+  "${ICONDIR}/io.github.mohamed-helmy22020.RelayFi.svg"
+install -m 644 "${ROOT}/data/io.github.mohamed-helmy22020.RelayFi.policy" \
+  "${POLICYDIR}/io.github.mohamed-helmy22020.RelayFi.policy"
 
 if command -v update-desktop-database >/dev/null 2>&1; then
   update-desktop-database "${APPDIR}" >/dev/null 2>&1 || true
