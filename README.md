@@ -1,4 +1,6 @@
-# Wi-Fi Hotspot Share
+# RelayFi
+
+**Share your Wi-Fi. Stay connected.**
 
 A small Linux app that turns your Wi-Fi card into a real hotspot **without disconnecting your existing Wi-Fi connection**.
 
@@ -12,7 +14,7 @@ Most Linux hotspot tools put the Wi-Fi card into AP mode and drop the current Wi
 - Shares Wi-Fi (or Ethernet) with NAT and DHCP.
 - Shows connected devices, signal strength, and traffic.
 - Optional QR code for joining from a phone.
-- Saves the SSID and password locally in `~/.config/hotspot-share/config.json`.
+- Saves the SSID and password locally in `~/.config/relayfi/config.json`.
 - Adds the firewall rules needed for forwarding, DHCP, and DNS.
 
 ## Requirements
@@ -44,24 +46,24 @@ Look for a line containing both `managed` and `AP`. If it says `#channels <= 1`,
 sudo ./install.sh
 ```
 
-Then launch **Wi-Fi Hotspot** from the application menu, or run:
+Then launch **RelayFi** from the application menu, or run:
 
 ```bash
-hotspot-share
+relayfi
 ```
 
 ## Development / run without installing
 
 ```bash
-chmod +x hotspot-share hotspot-helper run.sh
+chmod +x bin/relayfi bin/relayfi-helper run.sh
 ./run.sh
 ```
 
-The start/stop operations are performed by `hotspot-helper` through `pkexec`, so you will get a normal administrator authentication prompt.
+The start/stop operations are performed by `relayfi-helper` through `pkexec`, so you will get a normal administrator authentication prompt.
 
 ## How it works
 
-1. `hotspot-helper` detects the active Wi-Fi connection and its channel.
+1. `relayfi-helper` detects the active Wi-Fi connection and its channel.
 2. It creates `hotspot_ap` with `iw dev wlan0 interface add hotspot_ap type __ap`.
 3. NetworkManager activates a WPA2 AP profile on `hotspot_ap` with `ipv4.method shared`.
 4. Forwarding rules and a masquerade rule are added so clients can reach the internet.
@@ -78,7 +80,7 @@ The hotspot keeps running when the window is closed. Open the app again and pres
 - **Stalls while Bluetooth headphones are playing** — Wi-Fi and Bluetooth usually share the same 2.4 GHz radio on laptop combo cards. Active Bluetooth audio can cause periodic Wi-Fi dropouts. Pause the audio, use wired speakers, or use Ethernet while the hotspot is busy.
 - **5 GHz hotspot takes a while to appear** — DFS channels need a radar check. Using a 2.4 GHz Wi-Fi connection avoids that wait.
 - **No QR button** — install `qrencode`.
-- **Reset saved settings** — remove `~/.config/hotspot-share/config.json`.
+- **Reset saved settings** — remove `~/.config/relayfi/config.json`.
 
 ## Uninstall
 
@@ -86,4 +88,4 @@ The hotspot keeps running when the window is closed. Open the app again and pres
 sudo ./uninstall.sh
 ```
 
-Your saved settings are kept unless you delete `~/.config/hotspot-share` yourself.
+Your saved settings are kept unless you delete `~/.config/relayfi` yourself.

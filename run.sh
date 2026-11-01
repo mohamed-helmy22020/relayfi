@@ -2,4 +2,4 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT}"
-exec python3 -m hotspot_share "$@"
+exec python3 -m relayfi "$@"

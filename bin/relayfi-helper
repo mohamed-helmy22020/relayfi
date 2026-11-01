@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Installed/development root helper for Wi-Fi Hotspot Share."""
+"""Installed/development root helper for RelayFi."""
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-if (HERE / "hotspot_share").is_dir():
+if (HERE / "relayfi").is_dir():
     sys.path.insert(0, str(HERE))
-elif (HERE.parent / "hotspot_share").is_dir():
+elif (HERE.parent / "relayfi").is_dir():
     sys.path.insert(0, str(HERE.parent))
 
-from hotspot_share.helper import main  # noqa: E402
+from relayfi.helper import main  # noqa: E402
 
 raise SystemExit(main(sys.argv[1:]))

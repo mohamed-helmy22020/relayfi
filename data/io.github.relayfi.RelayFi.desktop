@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Wi-Fi Hotspot
-Comment=Share your Wi-Fi connection with other devices
-Exec=/usr/local/bin/hotspot-share
-Icon=io.github.hotspotshare.HotspotShare
+Name=RelayFi
+Comment=Share your Wi-Fi. Stay connected.
+Exec=/usr/local/bin/relayfi
+Icon=io.github.relayfi.RelayFi
 Terminal=false
 StartupNotify=true
 Categories=Network;Utility;

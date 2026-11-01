@@ -16,13 +16,13 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
-PROFILE_ID = "HotspotShare"
+PROFILE_ID = "RelayFi"
 AP_IFACE = "hotspot_ap"
 AP_ADDRESS = "10.42.0.1/24"
 AP_NETWORK = "10.42.0.0/24"
 DHCP_RANGE = "10.42.0.10,10.42.0.200"
 
-STATE_DIR = Path("/run/hotspot-share")
+STATE_DIR = Path("/run/relayfi")
 STATE_FILE = STATE_DIR / "state.json"
 LOCK_FILE = STATE_DIR / "lock"
 
@@ -510,7 +510,7 @@ def generate_password(length: int = 14) -> str:
 
 def config_path() -> Path:
     base = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
-    return base / "hotspot-share" / "config.json"
+    return base / "relayfi" / "config.json"
 
 
 def load_config() -> dict[str, str]:
@@ -558,7 +558,7 @@ def save_config(ssid: str, password: str) -> None:
 
 
 def write_start_spec(ssid: str, password: str) -> Path:
-    fd, name = tempfile.mkstemp(prefix=f"hotspot-share-{os.getuid()}-", suffix=".json", dir="/tmp")
+    fd, name = tempfile.mkstemp(prefix=f"relayfi-{os.getuid()}-", suffix=".json", dir="/tmp")
     path = Path(name)
     try:
         os.fchmod(fd, 0o600)

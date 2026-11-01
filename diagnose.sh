@@ -8,7 +8,7 @@ if [[ ${EUID} -ne 0 ]]; then
   exit 1
 fi
 
-OUT="/tmp/hotspot-diagnose.txt"
+OUT="/tmp/relayfi-diagnose.txt"
 
 run_section() {
   printf '\n===== %s =====\n' "$1"
@@ -17,14 +17,14 @@ run_section() {
 }
 
 main() {
-  printf 'Hotspot Share diagnostics\n'
+  printf 'RelayFi diagnostics\n'
   date -Is
   printf 'kernel: %s\n' "$(uname -r)"
 
   run_section "nmcli version" nmcli --version
   run_section "device status" nmcli device status
   run_section "active connections" nmcli -t -f NAME,DEVICE,STATE connection show --active
-  run_section "hotspot profile" nmcli connection show HotspotShare
+  run_section "hotspot profile" nmcli connection show RelayFi
   run_section "hotspot device details" nmcli -f GENERAL.STATE,GENERAL.CONNECTION,IP4.ADDRESS,IP4.GATEWAY,IP4.ROUTE device show hotspot_ap
   run_section "wlan0 device details" nmcli -f GENERAL.STATE,GENERAL.CONNECTION,IP4.ADDRESS,IP4.GATEWAY,IP4.ROUTE device show wlan0
 
@@ -33,7 +33,7 @@ main() {
   run_section "routes (all tables)" ip route show table all
   run_section "rules" ip rule show
   run_section "neighbours on hotspot_ap" ip neigh show dev hotspot_ap
-  run_section "hotspot state file" cat /run/hotspot-share/state.json
+  run_section "hotspot state file" cat /run/relayfi/state.json
 
   run_section "iw dev" iw dev
   run_section "hotspot_ap info" iw dev hotspot_ap info

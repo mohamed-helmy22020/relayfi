@@ -1,4 +1,4 @@
-"""GTK 4 / libadwaita front-end for Wi-Fi Hotspot Share."""
+"""GTK 4 / libadwaita front-end for RelayFi."""
 
 from __future__ import annotations
 
@@ -97,9 +97,9 @@ CSS = """
 def _helper_path() -> Path | None:
     here = Path(__file__).resolve().parent
     candidates = [
-        here.parent / "hotspot-helper",
-        Path("/usr/local/lib/hotspot-share/hotspot-helper"),
-        Path("/usr/lib/hotspot-share/hotspot-helper"),
+        here.parent / "bin" / "relayfi-helper",
+        Path("/usr/local/lib/relayfi/relayfi-helper"),
+        Path("/usr/lib/relayfi/relayfi-helper"),
     ]
     for candidate in candidates:
         if candidate.is_file():
@@ -481,8 +481,8 @@ class HotspotWindow(Adw.ApplicationWindow):
         dialog.set_application_name(APP_NAME)
         dialog.set_application_icon(APP_ID)
         dialog.set_version(__version__)
-        dialog.set_developer_name("Hotspot Share")
-        dialog.set_developers(["Hotspot Share contributors"])
+        dialog.set_developer_name("RelayFi")
+        dialog.set_developers(["RelayFi contributors"])
         dialog.set_comments(
             "Keep your Wi-Fi connection and broadcast it as a hotspot using a second "
             "virtual access-point interface."
@@ -813,7 +813,7 @@ class HotspotWindow(Adw.ApplicationWindow):
             return value
 
         payload = f"WIFI:T:WPA;S:{escape(ssid)};P:{escape(password)};H:false;;"
-        fd, name = tempfile.mkstemp(prefix="hotspot-share-qr-", suffix=".png")
+        fd, name = tempfile.mkstemp(prefix="relayfi-qr-", suffix=".png")
         os.close(fd)
         self._qr_temp = Path(name)
         try:

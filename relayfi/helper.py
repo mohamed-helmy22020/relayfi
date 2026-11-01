@@ -1,4 +1,4 @@
-"""Privileged NetworkManager backend for Wi-Fi Hotspot Share."""
+"""Privileged NetworkManager backend for RelayFi."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ from .common import (
     run,
 )
 
-RULE_COMMENT = "hotspot-share"
+RULE_COMMENT = "relayfi"
 
 
 def _emit(payload: dict[str, Any], code: int = 0) -> int:
@@ -791,7 +791,7 @@ def stop() -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Privileged helper for Wi-Fi Hotspot Share")
+    parser = argparse.ArgumentParser(description="Privileged helper for RelayFi")
     parser.add_argument("action", choices=("start", "stop"))
     parser.add_argument("spec", nargs="?")
     args = parser.parse_args(argv)

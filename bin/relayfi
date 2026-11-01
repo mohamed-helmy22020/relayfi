@@ -1,0 +1,24 @@
+#!/usr/bin/python3
+"""Development and installed launcher for RelayFi."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CANDIDATES = (
+    HERE.parent,
+    HERE.parent / "lib" / "relayfi",
+    Path("/usr/local/lib/relayfi"),
+    Path("/usr/lib/relayfi"),
+)
+
+for candidate in CANDIDATES:
+    if (candidate / "relayfi").is_dir():
+        sys.path.insert(0, str(candidate))
+        break
+
+from relayfi.app import main  # noqa: E402
+
+raise SystemExit(main(sys.argv))

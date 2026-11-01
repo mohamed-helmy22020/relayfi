@@ -6,22 +6,22 @@ if [[ ${EUID} -ne 0 ]]; then
   exit 1
 fi
 
-LIBDIR="/usr/local/lib/hotspot-share"
+LIBDIR="/usr/local/lib/relayfi"
 BINDIR="/usr/local/bin"
 
-if [[ -x "${LIBDIR}/hotspot-helper" ]]; then
-  "${LIBDIR}/hotspot-helper" stop >/dev/null 2>&1 || true
+if [[ -x "${LIBDIR}/relayfi-helper" ]]; then
+  "${LIBDIR}/relayfi-helper" stop >/dev/null 2>&1 || true
 fi
 
-rm -f "${BINDIR}/hotspot-share"
+rm -f "${BINDIR}/relayfi"
 rm -rf "${LIBDIR}"
-rm -f /usr/share/applications/io.github.hotspotshare.HotspotShare.desktop
-rm -f /usr/share/icons/hicolor/scalable/apps/io.github.hotspotshare.HotspotShare.svg
-rm -f /usr/share/polkit-1/actions/io.github.hotspotshare.HotspotShare.policy
-rm -rf /run/hotspot-share
+rm -f /usr/share/applications/io.github.relayfi.RelayFi.desktop
+rm -f /usr/share/icons/hicolor/scalable/apps/io.github.relayfi.RelayFi.svg
+rm -f /usr/share/polkit-1/actions/io.github.relayfi.RelayFi.policy
+rm -rf /run/relayfi
 
 if command -v update-desktop-database >/dev/null 2>&1; then
   update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 fi
 
-echo "Wi-Fi Hotspot removed. Your saved settings in ~/.config/hotspot-share were kept."
+echo "RelayFi removed. Your saved settings in ~/.config/relayfi were kept."
