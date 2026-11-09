@@ -46,3 +46,11 @@ The GUI writes a mode-0600 JSON start spec under `/tmp`, then runs `pkexec relay
 - Run commands through `common.run()` (no shell, `LC_ALL=C`, timeout); parse nmcli terse output with `terse_split`/`terse_unescape`.
 - Keep user-facing messages short and actionable.
 - Commits follow Conventional Commits (for example `fix(helper): restore saved power-save state`).
+
+## Splitting code (required)
+
+- Keep every module small and focused on one concern. Prefer many small modules over a few large ones.
+- When a file grows beyond ~200 lines, split it into smaller modules.
+- Keep facade modules (`relayfi/common.py`, `relayfi/helper.py`) as re-export shims so existing callers and tests keep working.
+- Put new behavior in a new small module instead of growing an existing one.
+- Mock at the defining module when patching in tests.
