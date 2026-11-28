@@ -12,13 +12,21 @@
   ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)
   ![NetworkManager](https://img.shields.io/badge/NetworkManager-required-2ea44f?style=flat-square)
 
-  [Features](#features) • [Requirements](#requirements) • [Install](#install) • [Usage](#usage) • [How it works](#how-it-works) • [Troubleshooting](#troubleshooting) • [Development](#development)
+  [Preview](#preview) • [Features](#features) • [Requirements](#requirements) • [Install](#install) • [Usage](#usage) • [How it works](#how-it-works) • [Troubleshooting](#troubleshooting) • [Development](#development)
 </div>
 
 Most Linux hotspot tools switch the Wi-Fi card into access-point mode and drop the current Wi-Fi link. RelayFi creates a **second virtual AP interface on the same radio** and shares the existing connection through it, so the station link stays up. It works like Mobile Hotspot on Android or Windows.
 
 > [!NOTE]
 > The hotspot runs in the background. Closing the RelayFi window does not stop it; reopen the app and press **Stop Hotspot** when you are done.
+
+## Preview
+
+| Hotspot off | Hotspot on |
+| :---: | :---: |
+| <img src="docs/images/relayfi-idle.png" alt="RelayFi with the hotspot off" width="420"> | <img src="docs/images/relayfi-active.png" alt="RelayFi with the hotspot on and connected devices" width="420"> |
+
+*Screenshots show the real app interface with sample network names and connected devices.*
 
 ## Features
 
@@ -223,6 +231,7 @@ Project layout:
 - `relayfi/helper.py` — privileged start/stop, interface, profile, firewall, power save
 - `bin/` — GUI and root-helper launchers
 - `data/` — desktop entry, icon, and polkit policy
+- `docs/images/` — screenshots used in this README
 - `tests/` — unit tests
 
 ## Limitations
