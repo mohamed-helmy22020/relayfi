@@ -7,7 +7,7 @@
 
   <p>A Linux desktop app that turns your Wi-Fi card into a hotspot<br>without dropping the Wi-Fi connection you already have.</p>
 
-  [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+  [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue?style=flat-square)](LICENSE)
   ![Platform: Linux](https://img.shields.io/badge/platform-Linux-2ea44f?style=flat-square&logo=linux&logoColor=white)
   ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)
   ![NetworkManager](https://img.shields.io/badge/NetworkManager-required-2ea44f?style=flat-square)
